@@ -41,5 +41,24 @@ public class EVChargingSystem {
         System.out.println("Email: " + viewedCustomer.getEmail());
         System.out.println("Customer Account ID: "
                 + viewedCustomer.getCustomerAccount().getAccountID());
+
+        // C-1.1a: Registration of multiple customers
+        System.out.println("\nRegistration of multiple customers");
+
+        customerManager.createCustomer("Emir Yılmaz", "emir@example.com");
+        customerManager.createCustomer("Alex Rossi", "alex@example.com");
+        customerManager.createCustomer("Amara Okafor", "amara@example.com");
+        customerManager.createCustomer("Linh Nguyễn", "linh@example.com");
+
+        System.out.println("Number of registered Customers: "
+                + customerManager.getCustomers().size());
+
+        for (Customer registeredCustomer : customerManager.getCustomers()) {
+            System.out.println(
+                    registeredCustomer.getName()
+                            + " | " + registeredCustomer.getEmail()
+                            + " | Account ID: "
+                            + registeredCustomer.getCustomerAccount().getAccountID());
+        }
     }
 }

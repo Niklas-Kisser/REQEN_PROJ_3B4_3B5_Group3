@@ -48,4 +48,8 @@ public class CustomerManager {
 
         return count;
     }
+
+    public List<Customer> getCustomers() {
+        return new ArrayList<>(customers);
+    }
 }
