@@ -24,11 +24,22 @@ public class EVChargingSystem {
         System.out.println("Initial account balance: "
                 + customer.getCustomerAccount().getBalance() + " EUR");
 
-        // Duplicate registration
+        // C-1.1a: Duplicate registration
         customerManager.createCustomer(
                 "Anna Miller", "anna@example.com");
 
         System.out.println("Number of customers with this email: "
                 + customerManager.countCustomersByEmail("anna@example.com"));
+
+        // C-1.1c: View Account Data
+        System.out.println("\nView Account Data");
+
+        Customer viewedCustomer =
+                customerManager.viewCustomer("anna@example.com");
+
+        System.out.println("Name: " + viewedCustomer.getName());
+        System.out.println("Email: " + viewedCustomer.getEmail());
+        System.out.println("Customer Account ID: "
+                + viewedCustomer.getCustomerAccount().getAccountID());
     }
 }

@@ -19,3 +19,11 @@ Feature: Epic C-1 - Get an account
     Given "Anna Miller" with email "anna@example.com" is not registered yet
     When she registers with the name "Anna Miller" and the email "anna@example.com"
     Then her Customer Account has a balance of 0.0 EUR
+
+  @C-1.1c
+  Scenario: View account data
+    Given "Anna Miller" with email "anna@example.com" is already registered
+    When she views her account data
+    Then her name is displayed as "Anna Miller"
+    And her email is displayed as "anna@example.com"
+    And her Customer Account ID is displayed
