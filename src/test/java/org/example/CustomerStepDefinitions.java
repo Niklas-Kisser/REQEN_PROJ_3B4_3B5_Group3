@@ -73,4 +73,31 @@ public class CustomerStepDefinitions {
         assertThat(customer.getCustomerAccount().getBalance())
                 .isEqualTo(expectedBalance);
     }
+
+    // C-1.1c: View Account Data
+
+    private Customer viewedCustomer;
+
+    @When("she views her account data")
+    public void sheViewsHerAccountData() {
+        viewedCustomer = customerManager.viewCustomer(email);
+        assertThat(viewedCustomer).isNotNull();
+    }
+
+    @Then("her name is displayed as {string}")
+    public void herNameIsDisplayedAs(String name) {
+        assertThat(viewedCustomer.getName()).isEqualTo(name);
+    }
+
+    @And("her email is displayed as {string}")
+    public void herEmailIsDisplayedAs(String email) {
+        assertThat(viewedCustomer.getEmail()).isEqualTo(email);
+    }
+
+    @And("her Customer Account ID is displayed")
+    public void herCustomerAccountIDIsDisplayed() {
+        assertThat(viewedCustomer.getCustomerAccount()).isNotNull();
+        assertThat(viewedCustomer.getCustomerAccount()
+                .getAccountID()).isPositive();
+    }
 }
