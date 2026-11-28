@@ -20,6 +20,10 @@ public class EVChargingSystem {
         System.out.println("Customer Account created: "
                 + (customer.getCustomerAccount() != null));
 
+        // C-1.1b: Initial account balance
+        System.out.println("Initial account balance: "
+                + customer.getCustomerAccount().getBalance() + " EUR");
+
         // Duplicate registration
         customerManager.createCustomer(
                 "Anna Miller", "anna@example.com");

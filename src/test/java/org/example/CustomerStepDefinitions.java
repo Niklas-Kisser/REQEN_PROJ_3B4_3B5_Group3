@@ -63,4 +63,14 @@ public class CustomerStepDefinitions {
         assertThat(customerManager.countCustomersByEmail(email))
                 .isEqualTo(count);
     }
+
+    @Then("her Customer Account has a balance of {double} EUR")
+    public void customerAccountHasBalance(double expectedBalance) {
+        Customer customer = customerManager.getCustomer(email);
+
+        assertThat(customer).isNotNull();
+        assertThat(customer.getCustomerAccount()).isNotNull();
+        assertThat(customer.getCustomerAccount().getBalance())
+                .isEqualTo(expectedBalance);
+    }
 }

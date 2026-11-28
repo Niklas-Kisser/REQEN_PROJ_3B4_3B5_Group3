@@ -13,3 +13,9 @@ Feature: Epic C-1 - Get an account
     When she registers again with the email "anna@example.com"
     Then the registration is rejected
     And the number of registered Customers remains 1
+
+  @C-1.1b
+  Scenario: Initial account balance after registration
+    Given "Anna Miller" with email "anna@example.com" is not registered yet
+    When she registers with the name "Anna Miller" and the email "anna@example.com"
+    Then her Customer Account has a balance of 0.0 EUR
