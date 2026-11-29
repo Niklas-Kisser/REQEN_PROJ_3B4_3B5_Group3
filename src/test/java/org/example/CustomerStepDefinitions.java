@@ -25,7 +25,7 @@ public class CustomerStepDefinitions {
     private boolean updateSuccessful;
     private boolean deletionSuccessful;
     private int previousAccountID;
-    private Customer loggedInCustomer;
+    //private Customer loggedInCustomer;
 
     // C-1.1a: Register
 
@@ -248,7 +248,7 @@ public class CustomerStepDefinitions {
     }
 
     // C-1.2a: Log in
-
+ /*
     @Given("a Customer named {string} is registered with email {string} and password {string}")
     public void customerIsRegisteredWithCredentials(
             String name, String email, String password) {
@@ -282,4 +282,5 @@ public class CustomerStepDefinitions {
     public void loginIsRejected() {
         assertThat(loggedInCustomer).isNull();
     }
+    */
 }

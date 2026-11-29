@@ -79,33 +79,35 @@ Feature: Epic C-1 - Get an account
     When the customer deletes their account
     Then the account deletion is rejected
 
-  @C-1.2a
-  Scenario: Successful login
-    Given a Customer named "Anna Miller" is registered with email "anna@example.com" and password "Test123!"
-    When the customer logs in with email "anna@example.com" and password "Test123!"
-    Then the login is successful
-    And the correct Customer Account is selected
-
-  @C-1.2a
-  Scenario: Login with incorrect password
-    Given a Customer named "Anna Miller" is registered with email "anna@example.com" and password "Test123!"
-    When the customer logs in with email "anna@example.com" and password "Wrong123!"
-    Then the login is rejected
-
-  @C-1.2a
-  Scenario: Login with unknown email
-    Given "Anna Miller" with email "anna@example.com" is not registered yet
-    When the customer logs in with email "anna@example.com" and password "Test123!"
-    Then the login is rejected
-
-  @C-1.1a @C-1.2a
-  Scenario: Login after successful registration
-    Given "Alex Rossi" with email "alex@example.com" is not registered yet
-    When the customer registers with the name "Alex Rossi" and the email "alex@example.com" and password "Test123!"
-    Then the customer is registered as a Customer
-    When the customer logs in with email "alex@example.com" and password "Test123!"
-    Then the login is successful
-    And the correct Customer Account is selected
+# Not needed since Login is not in Scope
+#  @C-1.2a
+#  Scenario: Successful login
+#    Given a Customer named "Anna Miller" is registered with email "anna@example.com" and password "Test123!"
+#    When the customer logs in with email "anna@example.com" and password "Test123!"
+#    Then the login is successful
+#    And the correct Customer Account is selected
+#
+#  @C-1.2a
+#  Scenario: Login with incorrect password
+#    Given a Customer named "Anna Miller" is registered with email "anna@example.com" and password "Test123!"
+#    When the customer logs in with email "anna@example.com" and password "Wrong123!"
+#    Then the login is rejected
+#
+#  @C-1.2a
+#  Scenario: Login with unknown email
+#    Given "Anna Miller" with email "anna@example.com" is not registered yet
+#    When the customer logs in with email "anna@example.com" and password "Test123!"
+#    Then the login is rejected
+#
+#
+#  @C-1.1a @C-1.2a
+#  Scenario: Login after successful registration
+#    Given "Alex Rossi" with email "alex@example.com" is not registered yet
+#    When the customer registers with the name "Alex Rossi" and the email "alex@example.com" and password "Test123!"
+#    Then the customer is registered as a Customer
+#    When the customer logs in with email "alex@example.com" and password "Test123!"
+#    Then the login is successful
+#    And the correct Customer Account is selected
 
   @C-1.1b
   Scenario: Initial balance is zero when another Customer already exists

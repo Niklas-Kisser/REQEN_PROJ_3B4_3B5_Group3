@@ -107,7 +107,9 @@ public class EVChargingSystem {
         System.out.println("Repeated deletion successful: "
                 + customerManager.deleteCustomer("anna.novak@example.com"));
 
-        // C-1.2a: Log in
+
+        // Login is out of scope
+        /*// C-1.2a: Log in
         System.out.println("\nCustomer Login");
 
         Customer loggedInCustomer = customerManager.login(
@@ -128,7 +130,7 @@ public class EVChargingSystem {
         System.out.println("Login with unknown email: "
                 + (customerManager.login(
                 "unknown@example.com", "Test123!") != null));
-
+*/
         // O-1.1: Location Management
         System.out.println("\nLocation Management");
 
