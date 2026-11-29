@@ -21,6 +21,10 @@ public class CustomerStepDefinitions {
     private String email;
     private boolean registrationSuccessful;
     private Customer viewedCustomer;
+    private boolean updateSuccessful;
+    private boolean deletionSuccessful;
+    private int previousAccountID;
+    private Customer loggedInCustomer;
 
     // C-1.1a: Register
 
@@ -154,5 +158,108 @@ public class CustomerStepDefinitions {
         assertThat(viewedCustomer.getCustomerAccount()).isNotNull();
         assertThat(viewedCustomer.getCustomerAccount()
                 .getAccountID()).isPositive();
+    }
+
+    // C-1.1d: Edit Account Data
+
+    @When("the customer changes their name to {string} and email to {string}")
+    public void customerEditsAccountData(String newName, String newEmail) {
+        Customer customer = customerManager.getCustomer(email);
+        previousAccountID = customer.getCustomerAccount().getAccountID();
+
+        updateSuccessful = customerManager.updateCustomer(
+                email, newName, newEmail);
+
+        viewedCustomer = customerManager.viewCustomer(newEmail);
+    }
+
+    @Then("the account data is updated")
+    public void accountDataIsUpdated() {
+        assertThat(updateSuccessful).isTrue();
+        assertThat(viewedCustomer).isNotNull();
+        assertThat(customerManager.isRegistered(email)).isFalse();
+    }
+
+    @And("the Customer Account ID remains unchanged")
+    public void customerAccountIDRemainsUnchanged() {
+        assertThat(viewedCustomer.getCustomerAccount().getAccountID())
+                .isEqualTo(previousAccountID);
+    }
+
+    @When("the customer with email {string} changes their email to {string}")
+    public void customerChangesEmail(String currentEmail, String newEmail) {
+        Customer customer = customerManager.getCustomer(currentEmail);
+
+        updateSuccessful = customerManager.updateCustomer(
+                currentEmail, customer.getName(), newEmail);
+    }
+
+    @Then("the account data update is rejected")
+    public void accountDataUpdateIsRejected() {
+        assertThat(updateSuccessful).isFalse();
+    }
+
+    @And("{string} remains registered")
+    public void customerRemainsRegistered(String email) {
+        assertThat(customerManager.isRegistered(email)).isTrue();
+    }
+
+// C-1.1e: Delete Account
+
+    @When("the customer deletes their account")
+    public void customerDeletesAccount() {
+        deletionSuccessful = customerManager.deleteCustomer(email);
+    }
+
+    @Then("the account is deleted")
+    public void accountIsDeleted() {
+        assertThat(deletionSuccessful).isTrue();
+    }
+
+    @And("{string} is no longer registered")
+    public void customerIsNoLongerRegistered(String email) {
+        assertThat(customerManager.isRegistered(email)).isFalse();
+        assertThat(customerManager.getCustomer(email)).isNull();
+    }
+
+    @Then("the account deletion is rejected")
+    public void accountDeletionIsRejected() {
+        assertThat(deletionSuccessful).isFalse();
+    }
+
+    // C-1.2a: Log in
+
+    @Given("a Customer named {string} is registered with email {string} and password {string}")
+    public void customerIsRegisteredWithCredentials(
+            String name, String email, String password) {
+
+        this.email = email;
+
+        assertThat(customerManager.createCustomer(
+                name, email, password)).isTrue();
+    }
+
+    @When("the customer logs in with email {string} and password {string}")
+    public void customerLogsIn(String email, String password) {
+        loggedInCustomer = customerManager.login(email, password);
+    }
+
+    @Then("the login is successful")
+    public void loginIsSuccessful() {
+        assertThat(loggedInCustomer).isNotNull();
+    }
+
+    @And("the correct Customer Account is selected")
+    public void correctCustomerAccountIsSelected() {
+        Customer expectedCustomer = customerManager.getCustomer(email);
+
+        assertThat(expectedCustomer).isNotNull();
+        assertThat(loggedInCustomer.getCustomerAccount())
+                .isSameAs(expectedCustomer.getCustomerAccount());
+    }
+
+    @Then("the login is rejected")
+    public void loginIsRejected() {
+        assertThat(loggedInCustomer).isNull();
     }
 }

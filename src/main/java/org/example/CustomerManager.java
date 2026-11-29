@@ -9,11 +9,18 @@ public class CustomerManager {
     private int nextCustomerID = 1;
 
     public boolean createCustomer(String name, String email) {
+        return createCustomer(name, email, null);
+    }
+
+    public boolean createCustomer(String name, String email,
+                                  String password) {
         if (isRegistered(email)) {
             return false;
         }
 
-        Customer customer = new Customer(nextCustomerID, name, email);
+        Customer customer = new Customer(
+                nextCustomerID, name, email, password);
+
         customers.add(customer);
         nextCustomerID++;
 
@@ -51,5 +58,44 @@ public class CustomerManager {
 
     public List<Customer> getCustomers() {
         return new ArrayList<>(customers);
+    }
+
+    public boolean updateCustomer(String email, String newName, String newEmail) {
+        Customer customer = getCustomer(email);
+
+        if (customer == null) {
+            return false;
+        }
+
+        if (!email.equals(newEmail) && isRegistered(newEmail)) {
+            return false;
+        }
+
+        customer.setName(newName);
+        customer.setEmail(newEmail);
+
+        return true;
+    }
+
+    public boolean deleteCustomer(String email) {
+        Customer customer = getCustomer(email);
+
+        if (customer == null) {
+            return false;
+        }
+
+        customers.remove(customer);
+
+        return true;
+    }
+
+    public Customer login(String email, String password) {
+        Customer customer = getCustomer(email);
+
+        if (customer == null || !customer.matchesPassword(password)) {
+            return null;
+        }
+
+        return customer;
     }
 }
