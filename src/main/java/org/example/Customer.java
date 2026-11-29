@@ -68,6 +68,7 @@ public class Customer {
         }
     }
 
+    // Maybe not needed because of no more Login. Will be discussed in class
     public boolean matchesPassword(String password) {
         return password != null
                 && passwordHash != null

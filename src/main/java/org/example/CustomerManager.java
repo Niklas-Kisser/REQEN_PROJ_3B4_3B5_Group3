@@ -84,7 +84,8 @@ public class CustomerManager {
 
         return true;
     }
-
+    // Login is not in scope
+    /*
     public Customer login(String email, String password) {
         Customer customer = getCustomer(email);
 
@@ -93,5 +94,5 @@ public class CustomerManager {
         }
 
         return customer;
-    }
+    }*/
 }
