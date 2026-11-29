@@ -8,13 +8,9 @@ public class CustomerManager {
     private final List<Customer> customers = new ArrayList<>();
     private int nextCustomerID = 1;
 
-    public boolean createCustomer(String name, String email) {
-        return createCustomer(name, email, null);
-    }
-
     public boolean createCustomer(String name, String email,
                                   String password) {
-        if (isRegistered(email)) {
+        if (password == null || password.isBlank() || isRegistered(email)) {
             return false;
         }
 

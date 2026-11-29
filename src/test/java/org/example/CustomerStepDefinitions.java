@@ -19,6 +19,7 @@ public class CustomerStepDefinitions {
 
     private String name;
     private String email;
+    private String previousEmail;
     private boolean registrationSuccessful;
     private Customer viewedCustomer;
     private boolean updateSuccessful;
@@ -41,15 +42,17 @@ public class CustomerStepDefinitions {
         this.name = name;
         this.email = email;
 
-        assertThat(customerManager.createCustomer(name, email)).isTrue();
+        assertThat(customerManager.createCustomer(
+                name, email, "Test123!")).isTrue();
     }
 
-    @When("the customer registers with the name {string} and the email {string}")
-    public void customerRegisters(String name, String email) {
+    @When("the customer registers with the name {string} and the email {string} and password {string}")
+    public void customerRegisters(String name, String email, String password) {
         this.name = name;
         this.email = email;
 
-        registrationSuccessful = customerManager.createCustomer(name, email);
+        registrationSuccessful = customerManager.createCustomer(
+                name, email, password);
     }
 
     @Then("the customer is registered as a Customer")
@@ -69,11 +72,12 @@ public class CustomerStepDefinitions {
         assertThat(actualCount).isEqualTo(count);
     }
 
-    @When("the customer registers again with the email {string}")
-    public void customerRegistersAgain(String email) {
+    @When("the customer registers again with the email {string} and password {string}")
+    public void customerRegistersAgain(String email, String password) {
         this.email = email;
 
-        registrationSuccessful = customerManager.createCustomer(name, email);
+        registrationSuccessful = customerManager.createCustomer(
+                name, email, password);
     }
 
     @Then("the registration is rejected")
@@ -83,6 +87,7 @@ public class CustomerStepDefinitions {
 
     @And("the number of registered Customers remains {int}")
     public void registeredCustomerCountRemains(int count) {
+        assertThat(customerManager.getCustomers()).hasSize(count);
         assertThat(customerManager.countCustomersByEmail(email))
                 .isEqualTo(count);
     }
@@ -99,7 +104,9 @@ public class CustomerStepDefinitions {
 
         for (Map<String, String> row : rows) {
             assertThat(customerManager.createCustomer(
-                    row.get("name"), row.get("email"))).isTrue();
+                    row.get("name"),
+                    row.get("email"),
+                    row.get("password"))).isTrue();
         }
     }
 
@@ -165,19 +172,32 @@ public class CustomerStepDefinitions {
     @When("the customer changes their name to {string} and email to {string}")
     public void customerEditsAccountData(String newName, String newEmail) {
         Customer customer = customerManager.getCustomer(email);
+
+        assertThat(customer).isNotNull();
+
         previousAccountID = customer.getCustomerAccount().getAccountID();
+        previousEmail = email;
 
         updateSuccessful = customerManager.updateCustomer(
                 email, newName, newEmail);
 
-        viewedCustomer = customerManager.viewCustomer(newEmail);
+        if (updateSuccessful) {
+            this.name = newName;
+            this.email = newEmail;
+            viewedCustomer = customerManager.viewCustomer(newEmail);
+        }
     }
 
     @Then("the account data is updated")
     public void accountDataIsUpdated() {
         assertThat(updateSuccessful).isTrue();
         assertThat(viewedCustomer).isNotNull();
-        assertThat(customerManager.isRegistered(email)).isFalse();
+        assertThat(customerManager.isRegistered(email)).isTrue();
+
+        if (!previousEmail.equals(email)) {
+            assertThat(customerManager.isRegistered(previousEmail))
+                    .isFalse();
+        }
     }
 
     @And("the Customer Account ID remains unchanged")
@@ -204,7 +224,7 @@ public class CustomerStepDefinitions {
         assertThat(customerManager.isRegistered(email)).isTrue();
     }
 
-// C-1.1e: Delete Account
+    // C-1.1e: Delete Account
 
     @When("the customer deletes their account")
     public void customerDeletesAccount() {

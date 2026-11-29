@@ -9,12 +9,12 @@ public class Customer {
     private final byte[] passwordSalt;
     private final byte[] passwordHash;
 
-    public Customer(int customerID, String name, String email) {
-        this(customerID, name, email, null);
-    }
-
     public Customer(int customerID, String name, String email,
                     String password) {
+        if (password == null || password.isBlank()) {
+            throw new IllegalArgumentException("Password must not be empty");
+        }
+
         this.customerID = customerID;
         this.name = name;
         this.email = email;
@@ -23,9 +23,7 @@ public class Customer {
         this.passwordSalt = new byte[16];
         new java.security.SecureRandom().nextBytes(passwordSalt);
 
-        this.passwordHash = password != null
-                ? hashPassword(password)
-                : null;
+        this.passwordHash = hashPassword(password);
     }
 
     public int getCustomerID() {
